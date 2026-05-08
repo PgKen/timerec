@@ -1,0 +1,98 @@
+/* src/pages/Dashboard.css */
+
+.dashboard-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-section {
+  margin-bottom: 40px;
+}
+
+.dashboard-section h2 {
+  font-size: 22px;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.attendance-count {
+  background-color: #f5f7fa;
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.no-data {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.no-data p {
+  font-size: 18px;
+  color: #999;
+  margin: 0;
+}
+
+/* Test Section */
+.test-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf0 100%);
+  padding: 30px;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+}
+
+.test-section h2 {
+  border-bottom: none;
+  margin-bottom: 10px;
+}
+
+.test-section p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.test-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.test-buttons .btn {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .dashboard-section h2 {
+    font-size: 18px;
+  }
+
+  .test-buttons {
+    flex-direction: column;
+  }
+
+  .test-buttons .btn {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .attendance-count {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+}

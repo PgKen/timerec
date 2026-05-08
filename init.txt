@@ -1,0 +1,108 @@
+# Time Attendance System with RFID (RDM6300)
+# ระบบลงเวลาพนักงานด้วยบัตร RFID 125KHz
+
+## Project Overview
+- Backend: Node.js + Express + MySQL + Socket.IO + SerialPort
+- Frontend: React 18 + React Router + Socket.IO Client + Axios
+- Hardware: RDM6300 RFID Reader (125KHz) via Serial Port
+- Platform: Raspberry Pi (Linux) / Windows (Development)
+
+## Features
+✅ Real-time RFID scanning with WebSocket broadcast
+✅ Auto-toggle scan type (in/out) based on last scan of day
+✅ Dashboard with live stats and scan indicator
+✅ Attendance history with date filtering
+✅ Summary reports with work hours calculation
+✅ Employee management (CRUD + UID binding)
+✅ Debounce protection (5 seconds)
+✅ Mock mode for development without RFID hardware
+
+## Quick Start
+
+### 1. Database Setup
+mysql -u root -p < database.sql
+
+### 2. Backend
+cd backend
+npm install
+cp .env.example .env  # แก้ไข credentials
+npm start  # หรือ npm run dev
+
+### 3. Frontend
+cd frontend
+npm install
+cp .env.example .env
+npm start
+
+### 4. Access
+- Frontend: http://localhost:6000
+- Backend API: http://localhost:6001/api
+- Health Check: http://localhost:6001/api/health
+
+## Documentation
+- README.md - Project overview and features
+- backend/README.md - Backend API documentation
+- frontend/README.md - Frontend components and pages
+- INSTALL_RASPBERRY_PI.md - Complete Raspberry Pi setup guide
+
+## Project Structure
+timerec/
+├── database.sql                    # MySQL Schema + Sample Data
+├── backend/                        # Node.js Backend
+│   ├── server.js                  # Main server
+│   ├── config/database.js         # MySQL connection
+│   ├── models/                    # Data models
+│   ├── services/rfidReader.js     # RFID service
+│   ├── controllers/               # Business logic
+│   └── routes/                    # API routes
+└── frontend/                       # React Frontend
+    ├── src/
+    │   ├── services/              # API & Socket clients
+    │   ├── context/AppContext.js  # Global state
+    │   ├── components/            # Reusable components
+    │   └── pages/                 # Dashboard, History, Reports, Employees
+
+## Technologies
+Backend: Express 4.18, MySQL2 3.6, Socket.IO 4.6, SerialPort 12.0, Moment-Timezone
+Frontend: React 18.2, React Router 6.16, Socket.IO Client 4.6, Axios 1.5, Recharts 2.8
+
+## RDM6300 RFID Protocol
+Format: 14 bytes
+[STX (0x02)] + [10 bytes UID in ASCII Hex] + [2 bytes Checksum] + [ETX (0x03)]
+Example: 02 31 32 33 34 35 36 37 38 39 30 43 46 03
+         └─ STX
+            └──────────────────────────────┘ UID: 1234567890
+                                          └───┘ Checksum
+                                              └─ ETX
+
+## Hardware Wiring (Raspberry Pi)
+RDM6300 VCC → Raspberry Pi Pin 2 (5V)
+RDM6300 GND → Raspberry Pi Pin 6 (GND)
+RDM6300 TX  → Raspberry Pi Pin 10 (GPIO 15 / RXD)
+
+Serial Port: /dev/serial0 (Pi) | COM3 (Windows)
+Ports: Frontend 6000, Backend 6001
+
+## Production Deployment
+1. Use PM2 for process management: pm2 start ecosystem.config.js
+2. Use Nginx as reverse proxy (see INSTALL_RASPBERRY_PI.md)
+3. Enable systemd auto-start
+4. Setup daily database backup
+5. Monitor logs: pm2 logs
+
+## Testing
+- Mock Mode: Backend auto-enables if serial port not found
+- Test UI: Dashboard page has "ทดสอบระบบ" buttons
+- Sample UIDs: 1234567890, 0987654321, 1122334455 (from database.sql)
+
+## Security Notes
+- Environment variables in .env (not committed)
+- Prepared statements for SQL queries
+- CORS restricted to frontend origin
+- For production: Add authentication (JWT recommended)
+
+## License
+MIT
+
+## Created
+January 2024

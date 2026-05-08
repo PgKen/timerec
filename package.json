@@ -1,0 +1,40 @@
+{
+  "name": "time-attendance-rfid",
+  "version": "1.0.0",
+  "description": "Time Attendance System with RFID (RDM6300 125KHz) - Node.js + React",
+  "main": "backend/server.js",
+  "scripts": {
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "cd frontend && npm install",
+    "install-all": "npm run install-backend && npm run install-frontend",
+    "start-backend": "cd backend && npm start",
+    "start-frontend": "cd frontend && npm start",
+    "dev-backend": "cd backend && npm run dev",
+    "build-frontend": "cd frontend && npm run build",
+    "pm2-start": "pm2 start ecosystem.config.js",
+    "pm2-stop": "pm2 stop timerec-backend",
+    "pm2-restart": "pm2 restart timerec-backend",
+    "pm2-logs": "pm2 logs timerec-backend",
+    "pm2-status": "pm2 status"
+  },
+  "keywords": [
+    "rfid",
+    "attendance",
+    "time-tracking",
+    "rdm6300",
+    "raspberry-pi",
+    "nodejs",
+    "react",
+    "websocket"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/timerec.git"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
